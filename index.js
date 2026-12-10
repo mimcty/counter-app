@@ -8,15 +8,17 @@ function add() {
 }
 
 function save() {
-    prevCount += count + " - "
-    document.getElementById("prev-count-el").textContent = "Previous count: " + prevCount
+    if (count > 0) {
+        prevCount += count + " - "
+        document.getElementById("prev-count-el").textContent = "Previous count: " + prevCount
 
-    // update total
-    total += count
-    document.getElementById("total-el").textContent = "Total: " + total
+        // update total
+        total += count
+        document.getElementById("total-el").textContent = "Total: " + total
 
-    // reset counter to 0
-    resetCounter()
+        // reset counter to 0
+        resetCounter()
+    }
 }
 
 
