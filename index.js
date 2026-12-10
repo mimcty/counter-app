@@ -1,36 +1,39 @@
-let count = 0
-let prevCount = ""
-let total = 0
+let count = 0;
+let prevCount = [];
+let total = 0;
+
+// element variables
+const countEl = document.getElementById("count-el");
+const prevCountEl = document.getElementById("prev-count-el");
+const totalEl = document.getElementById("total-el");
 
 function add() {
-    count++
-    document.getElementById("count-el").textContent = count
+    count++;
+    render();
 }
 
 function save() {
     if (count > 0) {
-        prevCount += count + " - "
-        document.getElementById("prev-count-el").textContent = "Previous count: " + prevCount
-
-        // update total
-        total += count
-        document.getElementById("total-el").textContent = "Total: " + total
-
-        // reset counter to 0
-        resetCounter()
+        prevCount.push(count);
+        total += count;
+        resetCounter();
+        render();
     }
 }
 
-
 function resetCounter() {
-    count = 0
-    document.getElementById("count-el").textContent = count
+    count = 0;
+    render();
 }
 
 function reset() {
-    resetCounter()
-    total = 0
-    prevCount = ""
-    document.getElementById("total-el").textContent = "Total: " + 0
-    document.getElementById("prev-count-el").textContent = "Previous count: "
+    total = 0;
+    prevCount = [];
+    resetCounter();
+}
+
+function render() {
+    countEl.textContent = count;
+    prevCountEl.textContent = "Previous count: " + prevCount.join(" - ");
+    totalEl.textContent = "Total: " + total;
 }
